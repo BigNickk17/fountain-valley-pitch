@@ -1,21 +1,23 @@
 // ─────────────────────────────────────────────────────────────
-//  EDIT THIS FILE to customize the site for the real business.
+//  EDIT THIS FILE to customize the site.
 //  Everything shown on the page comes from here.
+//  Details below come from the shop's public Yelp listing (Dec 2026).
 // ─────────────────────────────────────────────────────────────
 
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=75`
+
 export const business = {
-  // TODO: replace with the real restaurant name
-  name: 'Your Restaurant Name',
-  tagline: 'Fresh, friendly & made with love in Fountain Valley',
-  cuisine: 'Neighborhood Kitchen',
+  name: 'Yogurt Passion Cafe',
+  tagline: 'Homemade froyo, a topping bar with everything, and handmade drinks, right on Brookhurst.',
+  cuisine: 'Self-serve frozen yogurt',
   about: [
-    'Tucked into Brookhurst Plaza, we’re the kind of place where the regulars know each other by name and the kitchen smells like something good is always on the way.',
-    'Every plate is made to order with fresh ingredients, generous portions and recipes we’re proud to share. Stop in for a quick lunch, bring the whole family for dinner, or grab something to go.',
+    'Under new, family-run management since 2025, we’ve brought fresh energy to a Fountain Valley favorite. Our flavors are thoughtfully curated and always changing, from plain tart to taro, lychee and pandan, so there’s something new every time you visit.',
+    'Fill your cup exactly the way you like it from our big topping bar, then grab a seat inside or out. Not in a froyo mood? Try a Signature Date Shake, fresh-squeezed juice, a smoothie or an açaí bowl.',
   ],
   stats: [
-    { value: 10, suffix: '+', label: 'Years serving the neighborhood' },
-    { value: 40, suffix: '+', label: 'Dishes on the menu' },
-    { value: 5000, suffix: '+', label: 'Happy guests every month' },
+    { value: 20, suffix: '', label: 'Homemade froyo flavors' },
+    { value: 321, suffix: '+', label: 'Reviews on Yelp' },
+    { value: 7, suffix: '', label: 'Days a week, from 11 AM' },
   ],
 
   address: {
@@ -25,61 +27,87 @@ export const business = {
   phone: '(714) 968-2222',
   phoneHref: 'tel:+17149682222',
 
-  // Only "closes 10 PM" is confirmed. Fill in real opening times.
   hours: [
-    { day: 'Monday', time: 'TBD – 10:00 PM' },
-    { day: 'Tuesday', time: 'TBD – 10:00 PM' },
-    { day: 'Wednesday', time: 'TBD – 10:00 PM' },
-    { day: 'Thursday', time: 'TBD – 10:00 PM' },
-    { day: 'Friday', time: 'TBD – 10:00 PM' },
-    { day: 'Saturday', time: 'TBD – 10:00 PM' },
-    { day: 'Sunday', time: 'TBD – 10:00 PM' },
+    { day: 'Monday', time: '11:00 AM – 9:00 PM' },
+    { day: 'Tuesday', time: '11:00 AM – 9:00 PM' },
+    { day: 'Wednesday', time: '11:00 AM – 9:00 PM' },
+    { day: 'Thursday', time: '11:00 AM – 9:00 PM' },
+    { day: 'Friday', time: '11:00 AM – 10:00 PM' },
+    { day: 'Saturday', time: '11:00 AM – 10:00 PM' },
+    { day: 'Sunday', time: '11:00 AM – 10:00 PM' },
   ],
 
-  // Placeholder menu — swap in the real dishes and prices.
+  menuNote: 'Froyo is self-serve and priced by weight. Flavors rotate, so ask what’s on today!',
   menu: [
     {
-      category: 'Starters',
+      category: 'Flavors',
       items: [
-        { name: 'Crispy Spring Rolls', desc: 'Golden, crunchy and served with house dipping sauce', price: '8.95' },
-        { name: 'Garlic Butter Wings', desc: 'Tossed in garlic butter with fresh herbs', price: '11.95' },
-        { name: 'Fresh Garden Salad', desc: 'Crisp greens, cucumber, carrot and citrus dressing', price: '7.95' },
+        { name: 'Plain Tart', desc: 'The classic: tangy, light and refreshing', price: '' },
+        { name: 'Pineapple Dole Whip', desc: 'A guest favorite and a total must-try', price: '' },
+        { name: 'Taro', desc: 'Creamy, nutty and a little sweet', price: '' },
+        { name: 'Coconut', desc: 'Even better with coconut shavings on top', price: '' },
+        { name: 'Blueberry Tart', desc: 'A unique twist you won’t find everywhere', price: '' },
+        { name: 'Banana Pudding', desc: 'Dessert in a cup. Try it with graham crumbs', price: '' },
+        { name: 'Mango', desc: 'Bright, sunny and fruity', price: '' },
+        { name: 'Pandan', desc: 'Fragrant and lightly sweet', price: '' },
+        { name: 'Lychee', desc: 'Floral, juicy and refreshing', price: '' },
+        { name: 'Cookies & Cream', desc: 'Loaded with cookie crumbles', price: '' },
       ],
     },
     {
-      category: 'Mains',
+      category: 'Toppings',
       items: [
-        { name: 'House Special Bowl', desc: 'Our signature bowl, loaded with all the good stuff', price: '15.95' },
-        { name: 'Grilled Lemongrass Chicken', desc: 'Char-grilled and served with rice and veggies', price: '14.95' },
-        { name: 'Garlic Noodles', desc: 'Buttery, garlicky and impossible to share', price: '12.95' },
-        { name: 'Shaking Beef', desc: 'Wok-tossed tender beef with onions and peppers', price: '18.95' },
+        { name: 'Fresh Fruit', desc: 'Cut fresh for the topping bar', price: '' },
+        { name: 'Coconut Jelly', desc: 'Chewy, sweet and fun', price: '' },
+        { name: 'Cheesecake Bites', desc: 'Little bites of rich cheesecake', price: '' },
+        { name: 'Hot Fudge', desc: 'Warm, rich and chocolatey', price: '' },
+        { name: 'Oreos & Graham Crumbs', desc: 'For the perfect crunch', price: '' },
+        { name: 'Coconut Shavings', desc: 'Pairs perfectly with coconut froyo', price: '' },
       ],
     },
     {
-      category: 'Drinks',
+      category: 'Drinks & Bowls',
       items: [
-        { name: 'Iced Coffee', desc: 'Strong, sweet and perfectly chilled', price: '5.50' },
-        { name: 'Fresh Lemonade', desc: 'Squeezed daily, lightly sweetened', price: '4.95' },
-        { name: 'Milk Tea', desc: 'Classic or taro, with boba', price: '5.95' },
+        { name: 'Signature Date Shake', desc: 'Real dates, bananas and milk. No syrups, nothing artificial', price: '8.00' },
+        { name: 'Fresh Orange Juice', desc: 'Squeezed fresh, so refreshing on a warm day', price: '' },
+        { name: 'Sugar Cane Juice', desc: 'Pressed and naturally sweet', price: '' },
+        { name: 'Smoothies & Teas', desc: 'Handmade, with something for everyone', price: '' },
+        { name: 'Açaí Bowls', desc: 'Topped your way', price: '' },
+        { name: 'Protein Drinks', desc: 'A post-workout treat', price: '' },
       ],
     },
   ],
 
-  // Placeholder photos (Unsplash). Replace with real photos of the restaurant.
+  reviews: {
+    rating: 3.8,
+    count: 321,
+    source: 'Yelp',
+    url: 'https://www.yelp.com/biz/yogurt-passion-cafe-fountain-valley-6',
+    quotes: [
+      { text: 'POV: You just found your new go-to dessert spot.', author: 'Quynh P.', date: 'Jul 2026' },
+      { text: 'I love how the froyo here is homemade and they have so many options to choose from in terms of flavors and toppings!', author: 'Ayesha Z.', date: 'Jul 2026' },
+      { text: 'The coconut flavor is my favorite here… And the Pineapple Dole Whip is also a must!', author: 'Roselia G.', date: 'Sep 2026' },
+      { text: 'They had so many flavors & toppings to choose from and everything was super clean.', author: 'Alberto R.', date: 'Jul 2026' },
+      { text: 'They have lots of indoor and outdoor seating, it feels very spacious.', author: 'Catherine N.', date: 'Sep 2026' },
+      { text: 'My favorite was the blueberry tart flavor because I feel like that’s really unique.', author: 'Jewel C.', date: 'Jul 2026' },
+    ],
+  },
+
+  // Free stock photos (Unsplash) for the concept. Swap in real shop photos later.
   gallery: [
-    { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=75', alt: 'A colorful plated dish' },
-    { src: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=75', alt: 'A warm restaurant interior' },
-    { src: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=75', alt: 'A fresh salad bowl' },
-    { src: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=75', alt: 'A table of shared plates' },
-    { src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=75', alt: 'Dining room with tables' },
-    { src: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=75', alt: 'A healthy veggie bowl' },
+    { src: unsplash('1563805042-7684c019e1cb'), alt: 'A froyo sundae with hot fudge and cookie crumbles' },
+    { src: unsplash('1497034825429-c343d7c6a68f'), alt: 'A pink swirl of soft serve' },
+    { src: unsplash('1501443762994-82bd5dace89a'), alt: 'Colorful cones topped with fresh berries' },
+    { src: unsplash('1553530666-ba11a7da3888'), alt: 'Berry smoothies topped with fresh fruit' },
+    { src: unsplash('1570197788417-0e82375c9371'), alt: 'Scoops of mango frozen dessert' },
+    { src: unsplash('1629385701021-fcd568a743e8'), alt: 'Cones of every flavor with rainbow sprinkles' },
   ],
 
-  marquee: ['Made fresh daily', 'Dine in · Take out', 'Open until 10 PM', 'Fountain Valley favorite'],
+  marquee: ['20 homemade flavors', 'Self-serve froyo', 'Fresh fruit toppings', 'Date shakes & smoothies', 'Indoor & outdoor seating'],
 }
 
 export const mapsQuery = encodeURIComponent(
-  `${business.address.line1}, ${business.address.line2}`,
+  `${business.name}, ${business.address.line1}, ${business.address.line2}`,
 )
 export const mapsEmbedUrl = `https://maps.google.com/maps?q=${mapsQuery}&z=16&output=embed`
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`

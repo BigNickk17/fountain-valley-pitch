@@ -50,7 +50,7 @@ export default function Gallery() {
             </figure>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-ink/50">Placeholder photos — real photos of the restaurant go here.</p>
+        <p className="mt-8 text-center text-sm text-ink/50">Stock photos for this concept. Real photos of the shop go here.</p>
       </div>
     </section>
   )

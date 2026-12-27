@@ -28,7 +28,7 @@ export default function Menu() {
       <div className="mx-auto max-w-5xl">
         <div className="text-center">
           <p data-reveal className="text-sm font-bold tracking-widest text-coral-deep uppercase">What we serve</p>
-          <h2 data-reveal className="mt-3 font-heading text-4xl font-semibold text-ink sm:text-5xl">Our menu</h2>
+          <h2 data-reveal className="mt-3 font-heading text-4xl font-semibold text-ink sm:text-5xl">Flavors &amp; toppings</h2>
         </div>
 
         <div data-reveal role="tablist" aria-label="Menu categories" className="mt-10 flex flex-wrap justify-center gap-2">
@@ -57,14 +57,16 @@ export default function Menu() {
                 <h3 className="font-heading text-xl font-semibold text-ink">{item.name}</h3>
                 <p className="mt-1 text-ink/65">{item.desc}</p>
               </div>
-              <p className="shrink-0 rounded-full bg-peach px-3 py-1 font-heading text-lg font-semibold text-coral-deep">
-                ${item.price}
-              </p>
+              {item.price && (
+                <p className="shrink-0 rounded-full bg-peach px-3 py-1 font-heading text-lg font-semibold text-coral-deep">
+                  ${item.price}
+                </p>
+              )}
             </article>
           ))}
         </div>
 
-        <p className="mt-8 text-center text-sm text-ink/50">Menu and prices shown are samples.</p>
+        <p className="mt-8 text-center text-ink/60">{business.menuNote}</p>
       </div>
     </section>
   )

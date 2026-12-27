@@ -5,13 +5,15 @@ import Hero from '@/sections/Hero'
 import About from '@/sections/About'
 import Menu from '@/sections/Menu'
 import Gallery from '@/sections/Gallery'
+import Reviews from '@/sections/Reviews'
 import Location from '@/sections/Location'
 import Footer from '@/sections/Footer'
 
 const links = [
   { href: '#about', label: 'About' },
-  { href: '#menu', label: 'Menu' },
+  { href: '#menu', label: 'Flavors' },
   { href: '#gallery', label: 'Gallery' },
+  { href: '#reviews', label: 'Reviews' },
   { href: '#visit', label: 'Visit' },
 ]
 
@@ -52,6 +54,7 @@ export default function App() {
         <About />
         <Menu />
         <Gallery />
+        <Reviews />
         <Location />
       </main>
       <Footer />

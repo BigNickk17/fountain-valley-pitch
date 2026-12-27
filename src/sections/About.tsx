@@ -31,7 +31,7 @@ export default function About() {
         <div>
           <p data-reveal className="text-sm font-bold tracking-widest text-coral-deep uppercase">Our story</p>
           <h2 data-reveal className="mt-3 font-heading text-4xl font-semibold text-ink sm:text-5xl">
-            Your neighborhood spot on Brookhurst
+            Fountain Valley’s homemade froyo spot
           </h2>
           {business.about.map((p, i) => (
             <p key={i} data-reveal data-reveal-delay={0.1 * (i + 1)} className="mt-5 text-lg leading-relaxed text-ink/75">

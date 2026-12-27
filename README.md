@@ -1,6 +1,6 @@
-# Restaurant website concept — Fountain Valley
+# Yogurt Passion Cafe — website concept
 
-A concept website for the restaurant at 17037 Brookhurst St #5, Fountain Valley, CA,
+A concept website for Yogurt Passion Cafe (17037 Brookhurst St #5, Fountain Valley, CA),
 prepared as a pitch to the owner. Built with Vite + React, Tailwind, GSAP and React Bits.
 
 **Live demo:** https://bignickk17.github.io/fountain-valley-pitch/

@@ -6,6 +6,9 @@ import SplitText from '@/components/SplitText'
 import { business, directionsUrl } from '@/data/business'
 import { useReducedMotion } from '@/hooks/motion'
 
+const todayName = new Date().toLocaleDateString('en-US', { weekday: 'long' })
+const todayHours = business.hours.find((h) => h.day === todayName)?.time ?? ''
+
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
@@ -85,7 +88,7 @@ export default function Hero() {
           </a>
         </div>
 
-        <p className="hero-fade mt-6 text-sm font-semibold text-ink/60">Open today · Closes 10 PM</p>
+        <p className="hero-fade mt-6 text-sm font-semibold text-ink/60">Today: {todayHours}</p>
       </div>
     </section>
   )
