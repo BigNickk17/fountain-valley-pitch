@@ -14,10 +14,14 @@ export const business = {
     'Under new, family-run management since 2025, we’ve brought fresh energy to a Fountain Valley favorite. Our flavors are thoughtfully curated and always changing, from plain tart to taro, lychee and pandan, so there’s something new every time you visit.',
     'Fill your cup exactly the way you like it from our big topping bar, then grab a seat inside or out. Not in a froyo mood? Try a Signature Date Shake, fresh-squeezed juice, a smoothie or an açaí bowl.',
   ],
-  stats: [
-    { value: 20, suffix: '', label: 'Homemade froyo flavors' },
-    { value: 321, suffix: '+', label: 'Reviews on Yelp' },
-    { value: 7, suffix: '', label: 'Days a week, from 11 AM' },
+  // Facts from the Yelp listing and the owner's replies there
+  goodToKnow: [
+    'About 20 homemade flavors, always rotating',
+    'Self-serve, priced by weight',
+    'Spacious indoor and outdoor seating',
+    'Dogs welcome',
+    'Gift cards available',
+    'Take-out and delivery',
   ],
 
   address: {

@@ -2,19 +2,17 @@ import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { business } from '@/data/business'
-import { useReveal } from '@/hooks/motion'
 
 export default function Menu() {
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
-  useReveal(root)
 
-  // animate cards each time the tab changes
+  // motion that answers the tab click: the new items settle in
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.menu-card', { autoAlpha: 0, y: 20, scale: 0.97, stagger: 0.07, duration: 0.45, ease: 'back.out(1.6)' })
+        gsap.from('.menu-item', { autoAlpha: 0, y: 14, stagger: 0.04, duration: 0.35, ease: 'power2.out' })
       })
       return () => mm.revert()
     },
@@ -22,24 +20,25 @@ export default function Menu() {
   )
 
   const current = business.menu[active]
+  const isFlavors = active === 0
 
   return (
-    <section ref={root} id="menu" className="bg-cream px-6 py-24">
+    <section ref={root} id="menu" className="bg-white px-6 py-24">
       <div className="mx-auto max-w-5xl">
-        <div className="text-center">
-          <p data-reveal className="text-sm font-bold tracking-widest text-coral-deep uppercase">What we serve</p>
-          <h2 data-reveal className="mt-3 font-heading text-4xl font-semibold text-ink sm:text-5xl">Flavors &amp; toppings</h2>
-        </div>
+        <h2 className="font-heading text-4xl font-semibold text-ink sm:text-5xl">What’s on the machines</h2>
+        <p className="mt-3 max-w-xl text-lg text-ink/70">{business.menuNote}</p>
 
-        <div data-reveal role="tablist" aria-label="Menu categories" className="mt-10 flex flex-wrap justify-center gap-2">
+        <div role="tablist" aria-label="Menu" className="mt-8 inline-flex flex-wrap gap-1 rounded-full bg-cream p-1.5">
           {business.menu.map((c, i) => (
             <button
               key={c.category}
+              id={`tab-${i}`}
               role="tab"
               aria-selected={i === active}
+              aria-controls="menu-panel"
               onClick={() => setActive(i)}
-              className={`rounded-full px-5 py-2 font-bold transition focus-visible:ring-4 focus-visible:ring-leaf/40 focus-visible:outline-none ${
-                i === active ? 'bg-leaf text-white shadow-md' : 'bg-white text-ink/70 hover:text-leaf'
+              className={`min-h-11 rounded-full px-5 font-bold transition focus-visible:ring-4 focus-visible:ring-leaf/40 focus-visible:outline-none ${
+                i === active ? 'bg-leaf text-white' : 'text-ink/70 hover:text-leaf'
               }`}
             >
               {c.category}
@@ -47,26 +46,31 @@ export default function Menu() {
           ))}
         </div>
 
-        <div role="tabpanel" className="mt-10 grid gap-4 sm:grid-cols-2">
-          {current.items.map((item) => (
-            <article
-              key={item.name}
-              className="menu-card flex items-start justify-between gap-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-md"
-            >
-              <div>
-                <h3 className="font-heading text-xl font-semibold text-ink">{item.name}</h3>
-                <p className="mt-1 text-ink/65">{item.desc}</p>
-              </div>
-              {item.price && (
-                <p className="shrink-0 rounded-full bg-peach px-3 py-1 font-heading text-lg font-semibold text-coral-deep">
-                  ${item.price}
-                </p>
-              )}
-            </article>
-          ))}
+        <div id="menu-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="mt-10">
+          {isFlavors ? (
+            // flavors look like the pink labels above the shop's yogurt machines
+            <ul className="tile-wall grid gap-3 rounded-[2rem] p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
+              {current.items.map((item) => (
+                <li key={item.name} className="menu-item rounded-xl bg-coral-deep px-5 py-4 text-white shadow-md">
+                  <p className="font-heading text-xl font-semibold">{item.name}</p>
+                  <p className="mt-0.5 text-white/85">{item.desc}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="grid gap-x-12 sm:grid-cols-2">
+              {current.items.map((item) => (
+                <li key={item.name} className="menu-item flex items-baseline gap-3 border-b border-ink/10 py-4">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-heading text-xl font-semibold text-ink">{item.name}</p>
+                    <p className="text-ink/65">{item.desc}</p>
+                  </div>
+                  {item.price && <p className="font-heading text-xl font-semibold text-coral-deep">${item.price}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-
-        <p className="mt-8 text-center text-ink/60">{business.menuNote}</p>
       </div>
     </section>
   )
