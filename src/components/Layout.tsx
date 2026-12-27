@@ -25,7 +25,8 @@ export default function Layout() {
   useEffect(() => {
     setOpen(false)
     scrollToTop()
-    document.title = pages.find((p) => p.to === pathname)?.title ?? `Page not found · ${business.name}`
+    const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname
+    document.title = pages.find((p) => p.to === path)?.title ?? `Page not found · ${business.name}`
     const id = requestAnimationFrame(() => ScrollTrigger.refresh())
     return () => cancelAnimationFrame(id)
   }, [pathname])
