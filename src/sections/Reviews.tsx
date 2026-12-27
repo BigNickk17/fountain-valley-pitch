@@ -65,7 +65,7 @@ export default function Reviews() {
                 <figure className="px-6 pb-4 sm:px-4">
                   <blockquote className="font-heading text-2xl leading-snug font-medium sm:text-3xl">“{q.text}”</blockquote>
                   <figcaption className="mt-6 text-ink/70">
-                    <span className="font-bold text-ink">{q.author}</span>, on {source}, {q.date}
+                    <span className="font-bold text-ink">{q.author}</span> on {source}, {q.date}
                   </figcaption>
                 </figure>
               </SwiperSlide>

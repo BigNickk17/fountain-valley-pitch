@@ -107,6 +107,34 @@ export const business = {
     { src: unsplash('1629385701021-fcd568a743e8'), alt: 'Cones of every flavor with rainbow sprinkles' },
   ],
 
+  // Shown on the home page; names must match items in menu[0]
+  featured: ['Pineapple Dole Whip', 'Taro', 'Coconut', 'Blueberry Tart', 'Banana Pudding', 'Plain Tart'],
+
+  howItWorks: [
+    { title: 'Grab a cup', text: 'Pick a size from the cup wall. Big appetite? Go big.' },
+    { title: 'Fill it with froyo', text: 'Pull from any of the machines and mix as many flavors as you like.' },
+    { title: 'Top it and weigh it', text: 'Load up at the topping bar, then pay by weight at the counter.' },
+  ],
+
+  // Facts below come from the Yelp listing and the manager's replies there
+  faq: [
+    { q: 'Do you sell gift cards?', a: 'Yes. Ask at the counter for a gift card in any amount.' },
+    { q: 'How does pricing work?', a: 'Froyo is self-serve and priced by weight, so you pay for exactly what is in your cup. Drinks and bowls are priced individually.' },
+    { q: 'Is there seating?', a: 'Plenty. The shop is spacious, with indoor tables and outdoor seating for warm days.' },
+    { q: 'Can I bring my dog?', a: 'Yes, dogs are welcome.' },
+    { q: 'Do you offer take-out or delivery?', a: 'Both. Grab a cup to go, or order through your favorite delivery app.' },
+    { q: 'Where can I see nutrition and ingredient info?', a: 'Nutrition and ingredient details for every flavor are available in store. Just ask.' },
+    { q: 'Where do I park?', a: 'We are in the same shopping center as Sam’s Club on Brookhurst, with lots of free parking.' },
+    { q: 'Is the shop wheelchair accessible?', a: 'Yes.' },
+  ],
+
+  // Suggested services for the pitch: no prices, details to confirm with the owner
+  parties: [
+    { title: 'Birthday froyo parties', text: 'Bring the crew for a build-your-own-cup party. Kids love the topping bar, and so do grown-ups.' },
+    { title: 'Teams, schools and groups', text: 'Celebrate a big win or end the school year with a group visit. Call ahead and we will be ready for you.' },
+    { title: 'Gift cards as favors', text: 'Send every guest home with a Yogurt Passion gift card for their next cup.' },
+  ],
+
   marquee: ['20 homemade flavors', 'Self-serve froyo', 'Fresh fruit toppings', 'Date shakes & smoothies', 'Indoor & outdoor seating'],
 }
 

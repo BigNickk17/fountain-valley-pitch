@@ -185,7 +185,7 @@ export default function CupStory() {
             scrub: 0.8,
             onUpdate: (self) => {
               // sprinkle burst once the cup is finished (scrolling down only)
-              if (self.progress > 0.84 && self.direction === 1 && !burst) {
+              if (self.isActive && self.progress > 0.84 && self.progress < 0.99 && self.direction === 1 && !burst) {
                 burst = true
                 confetti({
                   particleCount: 140,
