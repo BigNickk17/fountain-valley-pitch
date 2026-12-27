@@ -5,6 +5,12 @@ import { useGSAP } from '@gsap/react'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
+// Recalculate trigger positions once late-loading fonts and images have settled the layout.
+if (typeof window !== 'undefined') {
+  document.fonts?.ready.then(() => ScrollTrigger.refresh())
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true })
+}
+
 const QUERY = '(prefers-reduced-motion: reduce)'
 
 export function useReducedMotion() {
@@ -20,21 +26,23 @@ export function useReducedMotion() {
   return reduced
 }
 
-/** Fades/lifts every `[data-reveal]` element inside `scope` as it scrolls into view. */
+/**
+ * Fades/lifts every `[data-reveal]` element inside `scope` as it scrolls into view.
+ * Uses ScrollTrigger.batch so elements entering together (e.g. a row of cards) cascade in.
+ */
 export function useReveal(scope: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-          gsap.from(el, {
-            autoAlpha: 0,
-            y: 40,
-            duration: 0.8,
-            ease: 'power3.out',
-            delay: Number(el.dataset.revealDelay ?? 0),
-            scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-          })
+        const els = gsap.utils.toArray<HTMLElement>('[data-reveal]')
+        gsap.set(els, { autoAlpha: 0, y: 40 })
+        ScrollTrigger.batch(els, {
+          start: 'top 88%',
+          once: true,
+          interval: 0.1,
+          onEnter: (batch) =>
+            gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1, overwrite: true }),
         })
       })
       return () => mm.revert()

@@ -18,7 +18,7 @@ export default function Menu() {
       })
       return () => mm.revert()
     },
-    { scope: root, dependencies: [active] },
+    { scope: root, dependencies: [active], revertOnUpdate: true },
   )
 
   const current = business.menu[active]

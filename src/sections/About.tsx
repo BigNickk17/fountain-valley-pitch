@@ -34,18 +34,17 @@ export default function About() {
             Fountain Valley’s homemade froyo spot
           </h2>
           {business.about.map((p, i) => (
-            <p key={i} data-reveal data-reveal-delay={0.1 * (i + 1)} className="mt-5 text-lg leading-relaxed text-ink/75">
+            <p key={i} data-reveal className="mt-5 text-lg leading-relaxed text-ink/75">
               {p}
             </p>
           ))}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3 md:grid-cols-1">
-          {business.stats.map((s, i) => (
+          {business.stats.map((s) => (
             <div
               key={s.label}
               data-reveal
-              data-reveal-delay={0.1 * i}
               className="rounded-3xl bg-peach/60 p-6 text-center md:text-left"
             >
               <p className="font-heading text-5xl font-semibold text-coral-deep">

@@ -41,11 +41,10 @@ export default function Reviews() {
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {quotes.map((q, i) => (
+          {quotes.map((q) => (
             <figure
               key={q.author}
               data-reveal
-              data-reveal-delay={0.08 * (i % 3)}
               className="flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-ink/5"
             >
               <Quote className="size-7 text-coral" />

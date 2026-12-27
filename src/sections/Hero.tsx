@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { MapPin, Phone } from 'lucide-react'
 import SplitText from '@/components/SplitText'
@@ -21,13 +22,20 @@ export default function Hero() {
           .timeline({ delay: 0.2 })
           .from('.hero-fade', { autoAlpha: 0, y: 24, stagger: 0.12, duration: 0.7, ease: 'power3.out' }, 0.6)
           .from('.hero-blob', { scale: 0, autoAlpha: 0, stagger: 0.15, duration: 1.2, ease: 'elastic.out(1, 0.6)' }, 0)
-        gsap.to('.hero-blob', {
+        const float = gsap.to('.hero-blob', {
           y: (i) => (i % 2 ? 26 : -26),
           rotate: (i) => (i % 2 ? 12 : -12),
           duration: 4,
           ease: 'sine.inOut',
           repeat: -1,
           yoyo: true,
+        })
+        // the blurred blobs are costly to repaint: only float them while the hero is on screen
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          onToggle: (self) => (self.isActive ? float.resume() : float.pause()),
         })
       })
       return () => mm.revert()
@@ -42,9 +50,9 @@ export default function Hero() {
       className="relative flex min-h-[min(92svh,860px)] items-center overflow-hidden bg-cream px-6 pt-28 pb-20"
     >
       {/* playful background blobs */}
-      <div aria-hidden className="hero-blob absolute -top-16 -left-20 size-72 rounded-full bg-tangerine/40 blur-2xl" />
-      <div aria-hidden className="hero-blob absolute top-1/3 -right-24 size-96 rounded-full bg-coral/30 blur-2xl" />
-      <div aria-hidden className="hero-blob absolute -bottom-20 left-1/4 size-64 rounded-full bg-leaf/25 blur-2xl" />
+      <div aria-hidden className="hero-blob absolute will-change-transform -top-16 -left-20 size-72 rounded-full bg-tangerine/40 blur-2xl" />
+      <div aria-hidden className="hero-blob absolute will-change-transform top-1/3 -right-24 size-96 rounded-full bg-coral/30 blur-2xl" />
+      <div aria-hidden className="hero-blob absolute will-change-transform -bottom-20 left-1/4 size-64 rounded-full bg-leaf/25 blur-2xl" />
 
       <div className="relative mx-auto w-full max-w-5xl text-center">
         <p className="hero-fade mb-5 inline-block rounded-full bg-white/80 px-4 py-1.5 text-sm font-bold tracking-wide text-leaf uppercase shadow-sm">

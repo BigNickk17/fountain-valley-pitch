@@ -20,7 +20,7 @@ export default function Gallery() {
             {
               y: i % 3 === 1 ? -60 : -20,
               ease: 'none',
-              scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+              scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
             },
           )
         })

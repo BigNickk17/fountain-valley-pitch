@@ -28,7 +28,7 @@ export default function Location() {
             />
           </div>
 
-          <div data-reveal data-reveal-delay={0.1} className="space-y-4 lg:col-span-2">
+          <div data-reveal className="space-y-4 lg:col-span-2">
             <div className="rounded-3xl bg-white p-6 shadow-sm">
               <h3 className="flex items-center gap-2 font-heading text-xl font-semibold text-ink">
                 <MapPin className="size-5 text-coral-deep" /> Address
