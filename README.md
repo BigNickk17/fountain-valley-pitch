@@ -13,4 +13,4 @@ All business details (name, menu, hours, photos) live in [`src/data/business.ts`
 npm install
 npm run dev
 ```
-Pushing to `main` redeploys automatically via GitHub Actions.
+Run `npm run deploy` to publish the latest build to GitHub Pages.
