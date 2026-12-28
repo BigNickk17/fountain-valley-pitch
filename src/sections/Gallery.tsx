@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { business } from '@/data/business'
+import RevealHeading from '@/components/RevealHeading'
 
 export default function Gallery() {
   const root = useRef<HTMLElement>(null)
@@ -9,6 +10,13 @@ export default function Gallery() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
+      // each photo unmasks from its middle like a lid peeling back, the image settling as it opens
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray<HTMLElement>('.gallery-item').forEach((el, i) => {
+          gsap.fromTo(el, { clipPath: 'inset(45% 45% 45% 45% round 2rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 1rem)', duration: 1.1, ease: 'expo.out', delay: (i % 3) * 0.12, scrollTrigger: { trigger: el, start: 'top 88%', once: true } })
+          gsap.fromTo(el.querySelector('img'), { scale: 1.35, rotate: i % 2 ? 4 : -4 }, { scale: 1, rotate: 0, duration: 1.4, ease: 'expo.out', delay: (i % 3) * 0.12, scrollTrigger: { trigger: el, start: 'top 88%', once: true } })
+        })
+      })
       mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
         // gentle parallax: alternate columns drift at different speeds
         gsap.utils.toArray<HTMLElement>('.gallery-item').forEach((el, i) => {
@@ -31,7 +39,7 @@ export default function Gallery() {
   return (
     <section ref={root} id="gallery" className="overflow-hidden bg-cream px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-heading text-4xl font-semibold text-ink sm:text-5xl">A little taste</h2>
+        <RevealHeading text="A little taste" effect="skew" split="chars" className="text-ink" />
 
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
           {business.gallery.slice(0, 5).map((img, i) => (

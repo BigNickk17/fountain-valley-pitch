@@ -1,10 +1,21 @@
+import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from '@/components/Layout'
 import Home from '@/pages/Home'
-import MenuPage from '@/pages/MenuPage'
-import Parties from '@/pages/Parties'
-import AboutVisit from '@/pages/AboutVisit'
-import NotFound from '@/pages/NotFound'
+
+// inner pages load on demand, and are fetched in the background once the home page is idle
+const loadMenu = () => import('@/pages/MenuPage')
+const loadParties = () => import('@/pages/Parties')
+const loadAbout = () => import('@/pages/AboutVisit')
+const MenuPage = lazy(loadMenu)
+const Parties = lazy(loadParties)
+const AboutVisit = lazy(loadAbout)
+const NotFound = lazy(() => import('@/pages/NotFound'))
+
+if (typeof window !== 'undefined') {
+  const prefetch = () => [loadMenu, loadParties, loadAbout].forEach((l) => l())
+  window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(prefetch) : setTimeout(prefetch, 1500)), { once: true })
+}
 
 export default function App() {
   return (
